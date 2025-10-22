@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate Blood - LifeSaver</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+
+  <!-- Styles & Scripts -->
+  <link rel="stylesheet" href="about.css" />
+  <script src="scroll.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cinzel:wght@400..900&family=Cookie&family=Funnel+Display:wght@300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Shadows+Into+Light&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+  </head>
+</head>
+<body>
+
+   <!-- Loading Screen -->
+   <div id="loadingScreen">
+    <div class="loading-text">
+      <span class="letter">L</span>
+      <span class="letter">I</span>
+      <span class="letter">F</span>
+      <span class="letter">E</span>
+      <span class="letter">S</span>
+      <span class="letter">A</span>
+      <span class="letter">V</span>
+      <span class="letter">E</span>
+      <span class="letter">R</span>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="sitename">
+      <span>Life Saver</span>
+    </div>
+      <div class="navitem">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="find.html">Find a Donor</a>
+        <a href="donor.html">Become A Donor</a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </div>
+
+ <!-- Home Icon -->
+
+
+  <!-- Header -->
+  <header class="about-header">
+    <div class="hover-underline-h1">About LifeSaver</div>
+    <!-- <h1>About LifeSaver</h1> -->
+    <div class="hover-underline">We are committed to creating a strong blood donor community to save lives through awareness, compassion, and action.</div>
+
+    <!-- <p>We are committed to creating a strong blood donor community to save lives through awareness, compassion, and action.</p> -->
+  </header>
+
+  <!-- Background Bubbles -->
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="container">
+
+    <div class="processbox">
+
+      <section class="process-section">
+        <h2 class="process-title">How LifeSaver Works</h2>
+
+        <div class="process-card-box">
+
+          <div class="process-card">
+            <div class="icon">📝</div>
+            <h3>Become a Donor</h3>
+            <p>Register as a donor or recipient. Your details help us connect you quickly in emergencies.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="icon">🔎</div>
+            <h3>Find a Donor</h3>
+            <p>Pateint can find donor by applying basic filters such as blood type and location to find verified donors instantly.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="icon">📲</div>
+            <h3>Connect & Coordinate</h3>
+            <p>Get contact info and communicate directly to arrange the donation smoothly.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="icon">🩸</div>
+            <h3>Donate & Save Lives</h3>
+            <p>Donate at a hospital or blood bank and become someone’s life-saving hero.</p>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+
+    <div class="holocontainer">
+ <!-- Eligibility -->
+ <section class="sectioncard">
+  <h2 class="process-title">Who Can Donate ?</h2>
+  <ul class="horizonlist">
+    <li>Age: 18–65 years</li>
+    <li>Weight: Minimum 45 kg (50 kg for apheresis)</li>
+    <li>General good health</li>
+    <li>No alcohol 24 hours before donation</li>
+  </ul>
+</section>
+
+<!-- Facts -->
+<section class="sectioncard">
+  <h2 class="process-title">Donation Facts</h2>
+  <ul class="horizonlist">
+    <li>🕒 Duration: 15–30 mins for blood; 45–60 mins for apheresis</li>
+    <li>🔁 Frequency: Every 90 days (males), 120 days (females)</li>
+    <li>🍽️ Light snacks post-donation</li>
+    <li>🩺 Donating boosts new blood cell production</li>
+  </ul>
+</section>
+    </div>
+   
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 LifeSaver. All rights reserved.</p>
+  </footer>
+
+
+</body>
+
+<script> 
+ window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById("loadingScreen").classList.add("hide-loader");
+    document.body.classList.add("loaded");
+  }, 2000); // Wait 2 seconds before hiding
+});
+</script>
+</html>

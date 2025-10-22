@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find a Donor</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cinzel:wght@400..900&family=Cookie&family=Funnel+Display:wght@300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Shadows+Into+Light&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+     /* 🔮 Holographic Card Styles */
+     .donor-card {
+      padding: 20px;
+      background: #111;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      box-shadow: 0 0 10px rgba(0,255,255,0.1);
+    }
+
+    .donor-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        0deg, 
+        transparent, 
+        transparent 30%, 
+        rgba(0,255,255,0.3)
+      );
+      transform: rotate(-45deg);
+      transition: all 0.5s ease;
+      opacity: 0;
+    }
+
+    .donor-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+    }
+
+    .donor-card:hover::before {
+      opacity: 1;
+      transform: rotate(-45deg) translateY(100%);
+    }
+
+    .donor-card h3 {
+      color: #0ff;
+      margin-bottom: 10px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .donor-card p {
+      font-size: 0.9rem;
+      margin: 5px 0;
+      z-index: 2;
+      position: relative;
+    }
+  </style>
+
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+      <div class="loading-text">
+        <span class="letter">L</span>
+        <span class="letter">I</span>
+        <span class="letter">F</span>
+        <span class="letter">E</span>
+        <span class="letter">S</span>
+        <span class="letter">A</span>
+        <span class="letter">V</span>
+        <span class="letter">E</span>
+        <span class="letter">R</span>
+      </div>
+    </div>
+
+  <div class="navbar">
+    <div class="sitename">
+      <span>Life Saver</span>
+    </div>
+      <div class="navitem">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="find.html">Find a Donor</a>
+        <a href="donor.html">Become A Donor</a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </div>
+
+   <!-- Background Bubbles -->
+   <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <section class="filter-section">
+    <h1>Search Donors</h1>
+    <div class="filters">
+      <select id="filterBloodGroup">
+        <option value=""> Blood Groups</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+      </select>
+
+      <select id="filterState">
+        <option value="">All States</option>
+      </select>
+
+      <select id="filterCity">
+        <option value="">All Cities</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="donor-cards" id="donorCards"></section>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const filterBlood = document.getElementById("filterBloodGroup");
+    const filterState = document.getElementById("filterState");
+    const filterCity = document.getElementById("filterCity");
+    const donorCards = document.getElementById("donorCards");
+
+    function createCard(donor) {
+      const card = document.createElement("div");
+      card.className = "donor-card fadeIn";
+      card.innerHTML = `
+        <h3>${donor.name}</h3>
+        <p><strong>Blood Group:</strong> ${donor.bloodGroup}</p>
+        <p><strong>Phone:</strong> ${donor.phone}</p>
+        <p><strong>Email:</strong> ${donor.email}</p>
+        <p><strong>Location:</strong> ${donor.city}, ${donor.state}</p>
+      `;
+      return card;
+    }
+
+    function filterAndRender() {
+      const donors = getDonors();
+      const bg = filterBlood.value;
+      const state = filterState.value;
+      const city = filterCity.value;
+
+      const filtered = donors.filter(d =>
+        (bg === "" || d.bloodGroup === bg) &&
+        (state === "" || d.state === state) &&
+        (city === "" || d.city === city)
+      );
+
+      donorCards.innerHTML = "";
+      if (filtered.length === 0) {
+        donorCards.innerHTML = "<p>No donors found matching your criteria.</p>";
+      } else {
+        filtered.forEach(donor => {
+          donorCards.appendChild(createCard(donor));
+        });
+      }
+    }
+
+    // Populate state dropdown
+    window.addEventListener("DOMContentLoaded", () => {
+      const states = Object.keys(locationData);
+      states.forEach(state => {
+        const option = document.createElement("option");
+        option.value = state;
+        option.textContent = state;
+        filterState.appendChild(option);
+      });
+
+      filterState.addEventListener("change", () => {
+        filterCity.innerHTML = `<option value="">All Cities</option>`;
+        const selectedState = filterState.value;
+        if (locationData[selectedState]) {
+          locationData[selectedState].forEach(city => {
+            const option = document.createElement("option");
+            option.value = city;
+            option.textContent = city;
+            filterCity.appendChild(option);
+          });
+        }
+        filterAndRender();
+      });
+
+      filterBlood.addEventListener("change", filterAndRender);
+      filterCity.addEventListener("change", filterAndRender);
+
+      // Initial render
+      filterAndRender();
+    });
+  </script>
+</body>
+</html>
